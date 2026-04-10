@@ -1,0 +1,292 @@
+/* Mobile-First Approach */
+:root {
+    --primary-color: #007BFF;
+    --secondary-color: #FFA500;
+    --background-color: #F5F5F5;
+    --text-color: #333;
+    --white: #FFFFFF;
+  }
+  
+  body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: var(--text-color);
+    background-color: var(--background-color);
+  }
+  
+  .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  header {
+    background: var(--primary-color);
+    color: var(--white);
+    padding: 1rem 0;
+    position: relative; 
+  }
+
+  header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  header .logo {
+    display: flex;
+    align-items: center;
+  }
+  
+  header .logo img {
+    height: 50px; 
+    width: auto; 
+    margin-right: 1rem; /* Space between logo and title */
+  }
+  
+  header h1 {
+    margin: 0;
+    font-size: 1.5rem; 
+  }
+
+  /* Burger Menu Icon */
+.burger-menu {
+    display: none; 
+    flex-direction: column;
+    cursor: pointer;
+    z-index: 1000; 
+  }
+  
+  .burger-menu span {
+    width: 25px;
+    height: 3px;
+    background: var(--white);
+    margin: 4px 0;
+    transition: 0.4s;
+  }
+
+  /* Burger Menu Animation */
+.burger-menu.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  
+  .burger-menu.active span:nth-child(2) {
+    opacity: 0;
+  }
+  
+  .burger-menu.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+  
+  nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+  }
+  
+  nav ul li {
+    margin: 0 1rem;
+  }
+  
+  nav ul li a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: bold;
+  }
+  
+  #hero {
+    background: url('assets/images/destination1.jpg') no-repeat center center/cover;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    text-align: center;
+  }
+  
+  #hero .hero-content {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 2rem;
+    border-radius: 10px;
+  }
+  
+  #hero h2 {
+    margin: 0 0 1rem 0;
+  }
+  
+  #search-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  #search-form input, #search-form button {
+    padding: 0.5rem;
+    border: none;
+    border-radius: 5px;
+  }
+  
+  #search-form button {
+    background: var(--secondary-color);
+    color: var(--white);
+    cursor: pointer;
+  }
+
+  /* Added style for glide.js slider */
+  .glide__slide img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+  
+  .glide {
+    max-width: 1200px; 
+    margin: 0 auto; 
+  }
+
+  /* End style for glide.js */
+  
+  #destinations, #gallery, #map, #contact {
+    padding: 2rem 0;
+    text-align: center;
+  }
+  
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  
+  .gallery-grid img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+  
+  #map-container {
+    height: 300px;
+    width: 100%;
+    border-radius: 10px;
+  }
+
+
+  /* footer - start */
+  footer {
+    background: var(--primary-color);
+    color: var(--white);
+    padding: 2rem 0;
+    text-align: center;
+  }
+  
+  footer form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  footer form input, footer form textarea {
+    padding: 0.5rem;
+    border: none;
+    border-radius: 5px;
+  }
+  
+  footer form button {
+    padding: 0.5rem;
+    background: var(--secondary-color);
+    color: var(--white);
+    border: none;
+    cursor: pointer;
+  }
+
+  .copyright {
+    margin-top: 2rem; /* Space above the copyright */
+    text-align: center; 
+    font-size: 0.875rem; 
+    color: var(--white); 
+    opacity: 0.8; 
+  }
+  /* footer - end */
+
+  /* Mobile only style for glide.js slider */
+  @media (max-width: 767px) {
+    header .container {
+    flex-direction: column;
+    align-items: center; 
+  }
+
+  header .logo {
+    margin-bottom: 1rem;
+  }
+
+  header h1 {
+    font-size: 1.25rem;
+    text-align: center; /* Center the title text */
+  }
+
+  .burger-menu {
+    display: flex; /* Show burger menu on mobile */
+    position: absolute;
+    top: 1rem; 
+    right: 1rem; 
+    z-index: 1000;
+  }
+
+  nav {
+    position: absolute;
+    top: 80px; /* Adjust based on header height */
+    right: 0;
+    background: var(--primary-color);
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+  }
+
+  nav.active {
+    max-height: 500px; /* Adjust based on content height */
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 0;
+  }
+
+  nav ul li {
+    margin: 0.5rem 0;
+  }
+
+    .glide {
+      max-width: 90%; /
+    }
+  
+    .glide__slide img {
+      max-height: 200px; 
+      object-fit: cover; 
+    }
+  }
+  
+  /* Desktop Styles */
+  @media (min-width: 768px) {
+    #hero {
+      height: 500px;
+    }
+  
+    #search-form {
+      flex-direction: row;
+    }
+
+    /* glide.js slider style - start */
+    .glide__slide img {
+        max-height: 400px; 
+      }
+
+    /*glide.js style - end  */
+  
+    #map-container {
+      height: 500px;
+    }
+  }
